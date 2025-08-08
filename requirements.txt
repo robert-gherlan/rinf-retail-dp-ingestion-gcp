@@ -1,0 +1,7 @@
+polars==1.31.*
+google-cloud-storage==3.2.*
+google-cloud-pubsub==2.31.*
+pandas-gbq==0.29.*
+tqdm==4.67.*
+lxml==6.0.*
+tabulate==0.9.*
