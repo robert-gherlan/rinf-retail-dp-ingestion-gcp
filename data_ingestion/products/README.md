@@ -1,5 +1,17 @@
 # Products Data Ingestion
 
+## Raw Products BigQuery Table
+
+```sql
+CREATE OR REPLACE TABLE `rinf-retail-dp-products.ingestion.raw_products` (
+  subscription_name STRING,
+  message_id STRING,
+  publish_time TIMESTAMP,
+  data STRING,
+  attributes STRING
+)
+```
+
 ## Prep Products BigQuery Table
 
 ```sql
@@ -21,7 +33,7 @@ CREATE OR REPLACE TABLE `rinf-retail-dp-products.products.products` AS (
   SELECT
     message_id,
     publish_time,
-    JSON_VALUE(data, '$.Product ID') AS product_id,
+    CAST(JSON_VALUE(data, '$.Product ID') AS INT64) AS product_id,
     JSON_VALUE(data, '$.Category') AS category,
     JSON_VALUE(data, '$.Sub Category') AS sub_category,
     JSON_VALUE(data, '$.Description PT') AS description_pt,
