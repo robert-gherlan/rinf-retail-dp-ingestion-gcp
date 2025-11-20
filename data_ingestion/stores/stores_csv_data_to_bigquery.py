@@ -29,7 +29,7 @@ def main():
     df = pd.read_csv(CSV_FILE_PATH)
     create_dataset_if_not_exists(
         project_id=GCP_PROJECT, dataset_id=BIGQUERY_DATASET_ID, location=BIGQUERY_LOCATION)
-    pandas_gbq.to_gbq(df, BIGQUERY_TABLE_ID, project_id=GCP_PROJECT)
+    pandas_gbq.to_gbq(df, BIGQUERY_TABLE_ID, project_id=GCP_PROJECT, if_exists='replace')
 
 
 if __name__ == "__main__":
