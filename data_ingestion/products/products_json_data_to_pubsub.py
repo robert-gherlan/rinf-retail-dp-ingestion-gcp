@@ -1,4 +1,4 @@
-
+import time
 import csv
 import json
 import sys
@@ -36,6 +36,7 @@ def csv_to_pubsub(source_file_name: str):
 
     with open(source_file_name, 'r', encoding='utf-8') as csv_file:
         reader = csv.DictReader(csv_file)
+        message_counter = 0
         for row in reader:
             # Convert each row to JSON and then to bytes
             message_data = json.dumps(row).encode('utf-8')
@@ -48,8 +49,12 @@ def csv_to_pubsub(source_file_name: str):
                 # Non-blocking. Allow the publisher client to batch multiple messages.
                 publish_future.add_done_callback(done_callback)
                 publish_futures.append(publish_future)
+                message_counter = message_counter + 1
+                time.sleep(0.01)
             except Exception as e:
                 print(f"Error publishing message: {e}")
+
+        print(f'{message_counter} messages were sent.')
 
         futures.wait(publish_futures, return_when=futures.ALL_COMPLETED)
         print(f"Published messages with batch settings to {topic_path}.")
